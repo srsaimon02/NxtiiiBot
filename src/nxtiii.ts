@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
+import { createGlow } from './glow'
 
 export function createNxtiii() {
   const nxtiii = new THREE.Group()
@@ -16,11 +17,15 @@ export function createNxtiii() {
   screen.position.set(0, 0.05, 0.58)
 
   const eyeShape = new THREE.CapsuleGeometry(0.08, 0.1, 8, 16)
-  const glow = new THREE.MeshBasicMaterial({ color: '#8fd3ff' })
+  const glow = createGlow()
   const leftEye = new THREE.Mesh(eyeShape, glow)
   const rightEye = new THREE.Mesh(eyeShape, glow)
-  leftEye.position.set(-0.22, 0.05, 0.6)
-  rightEye.position.set(0.22, 0.05, 0.6)
+  leftEye.position.x = -0.22
+  rightEye.position.x = 0.22
+
+  const eyes = new THREE.Group()
+  eyes.add(leftEye, rightEye)
+  eyes.position.set(0, 0.05, 0.64)
 
   const antenna = new THREE.Mesh(
     new THREE.CylinderGeometry(0.035, 0.035, 0.4),
@@ -63,9 +68,8 @@ export function createNxtiii() {
 
 
   nxtiii.add(
-    body, screen, leftEye, rightEye,
+    body, screen, eyes,
     antenna, lamp, leftFin, rightFin,
     thruster, flame,
   )
-  return nxtiii
-}
+  return { nxtiii, eyes, glow }}
