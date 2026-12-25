@@ -24,8 +24,8 @@ export function createNxtiii() {
 
   const eyes = new THREE.Group()
   eyes.add(leftEye, rightEye)
-  eyes.position.set(0, 0.05, 0.6)
-
+  eyes.position.set(0, 0.05, 0.64)
+  
   const antenna = new THREE.Mesh(
     new THREE.CylinderGeometry(0.035, 0.035, 0.4),
     new THREE.MeshStandardMaterial({ color: '#94a8bc' }),

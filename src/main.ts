@@ -3,7 +3,7 @@ import { createStage } from './stage'
 import { createNxtiii } from './nxtiii'
 import { createFlight } from './flight'
 import { createGaze } from './gaze'
-import { createFace } from './face'
+import { createFace, type Mood } from './face'
 
 const { renderer, scene, camera } = createStage()
 
@@ -22,6 +22,17 @@ addEventListener('pointermove', (event) => {
 
   gaze.target.set(x, y, 0)
   flight.target.set(x - 1.4, y - 0.6, 0)
+})
+
+const keys: Record<string, Mood> = {
+  1: 'normal',
+  2: 'happy',
+  3: 'annoyed',
+  4: 'dizzy',
+  5: 'sleepy',
+}
+addEventListener('keydown', (event) => {
+  if (keys[event.key]) face.setMood(keys[event.key])
 })
 
 let last = 0
