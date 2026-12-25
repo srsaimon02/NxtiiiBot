@@ -2,19 +2,26 @@ import './style.css'
 import { createStage } from './stage'
 import { createNxtiii } from './nxtiii'
 import { createFlight } from './flight'
+import { createGaze } from './gaze'
+import { createFace } from './face'
 
 const { renderer, scene, camera } = createStage()
 
-const nxtiii = createNxtiii()
+const{nxtiii, eyes} = createNxtiii()
 scene.add(nxtiii)
 
 const flight = createFlight(nxtiii)
+const gaze = createGaze(nxtiii)
+const face = createFace(eyes)
 
 addEventListener('pointermove', (event) => {
   const height = 2 * camera.position.z * Math.tan(Math.PI / 12)
   const perPixel = height / innerHeight
-  flight.target.x = (event.clientX - innerWidth / 2) * perPixel
-  flight.target.y = (innerHeight / 2 - event.clientY) * perPixel
+  const x = (event.clientX - innerWidth / 2) * perPixel
+  const y = (innerHeight / 2 - event.clientY) * perPixel
+
+  gaze.target.set(x, y, 0)
+  flight.target.set(x - 1.4, y - 0.6, 0)
 })
 
 let last = 0
@@ -23,5 +30,7 @@ renderer.setAnimationLoop((time) => {
   last = time
 
   flight.update(seconds)
+  gaze.update(seconds)
+  face.update(seconds)
   renderer.render(scene, camera)
 })
