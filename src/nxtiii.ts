@@ -46,7 +46,7 @@ function createFin() {
   return fin
 }
 
-export function createNxtiii() {
+export function createParts() {
   const nxtiii = new THREE.Group()
 
   const body = new THREE.Mesh(new RoundedBoxGeometry(1.5, 1.3, 1.2, 8, 0.4), paint('#0a1f3d'))
@@ -94,5 +94,5 @@ export function createNxtiii() {
     antenna, lamp, leftFin, rightFin,
     thruster, flame,
   )
-  return { nxtiii, eyes, mouth, glow }
+  return { nxtiii, eyes, mouth, flame, glow }
 }

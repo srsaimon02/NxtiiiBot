@@ -1,21 +1,12 @@
 import * as THREE from 'three'
 import './style.css'
+import { createNxtiii } from './index'
 import { createStage } from './stage'
-import { createNxtiii } from './nxtiii'
-import { createFlight } from './flight'
-import { createGaze } from './gaze'
-import { createFace } from './face'
-import { createBrain } from './brain'
 
 const { renderer, scene, camera } = createStage()
 
-const { nxtiii, eyes, mouth, glow } = createNxtiii()
-scene.add(nxtiii)
-
-const flight = createFlight(nxtiii)
-const gaze = createGaze(nxtiii)
-const face = createFace(eyes, mouth)
-const brain = createBrain(face.setMood)
+const nxtiii = createNxtiii()
+scene.add(nxtiii.object)
 
 addEventListener('pointermove', (event) => {
   const height = 2 * camera.position.z * Math.tan(Math.PI / 12)
@@ -23,11 +14,12 @@ addEventListener('pointermove', (event) => {
   const x = (event.clientX - innerWidth / 2) * perPixel
   const y = (innerHeight / 2 - event.clientY) * perPixel
 
-  brain.mouseMoved(event.movementX)
-  gaze.target.set(x, y, 0)
+  nxtiii.mouseMoved(event.movementX)
+  nxtiii.lookAt.set(x, y, 0)
 
-  const distance = Math.hypot(x - nxtiii.position.x, y - nxtiii.position.y)
-  if (distance > 2) flight.target.set(x - 1.4, y - 0.6, 0)
+  const { position } = nxtiii.object
+  const distance = Math.hypot(x - position.x, y - position.y)
+  if (distance > 2) nxtiii.flyTo.set(x - 1.4, y - 0.6, 0)
 })
 
 const raycaster = new THREE.Raycaster()
@@ -37,7 +29,7 @@ addEventListener('pointerdown', (event) => {
     1 - (event.clientY / innerHeight) * 2,
   )
   raycaster.setFromCamera(pointer, camera)
-  if (raycaster.intersectObject(nxtiii).length > 0) brain.poked()
+  if (raycaster.intersectObject(nxtiii.object).length > 0) nxtiii.poked()
 })
 
 let last = 0
@@ -45,10 +37,6 @@ renderer.setAnimationLoop((time) => {
   const seconds = Math.min((time - last) / 1000, 0.05)
   last = time
 
-  brain.update(seconds)
-  flight.update(seconds)
-  gaze.update(seconds)
-  face.update(seconds)
-  glow.uniforms.uTime.value = time / 1000
+  nxtiii.update(seconds)
   renderer.render(scene, camera)
 })

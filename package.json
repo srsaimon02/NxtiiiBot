@@ -1,19 +1,26 @@
 {
   "name": "nxtiii",
-  "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "A small 3D robot that flies, looks around and has moods, built with Three.js",
   "type": "module",
+  "files": ["lib"],
+  "exports": {
+    "types": "./lib/index.d.ts",
+    "default": "./lib/index.js"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:lib": "vite build --config vite.lib.config.ts && tsc --project tsconfig.lib.json"
   },
   "devDependencies": {
     "@types/three": "^0.188.0",
+    "three": "^0.188.0",
     "typescript": "~7.1.2",
     "vite": "^8.4.5"
   },
-  "dependencies": {
-    "three": "^0.188.0"
+  "peerDependencies": {
+    "three": ">=0.180.0"
   }
 }

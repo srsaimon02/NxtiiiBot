@@ -39,5 +39,5 @@ export function createBrain(setMood: (mood: Mood) => void) {
     else setMood('happy')
   }
 
-  return { mouseMoved, poked, update }
+  return { feel, mouseMoved, poked, update }
 }
