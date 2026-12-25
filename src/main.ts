@@ -9,12 +9,12 @@ import { createBrain } from './brain'
 
 const { renderer, scene, camera } = createStage()
 
-const { nxtiii, eyes, glow } = createNxtiii()
+const { nxtiii, eyes, mouth, glow } = createNxtiii()
 scene.add(nxtiii)
 
 const flight = createFlight(nxtiii)
 const gaze = createGaze(nxtiii)
-const face = createFace(eyes)
+const face = createFace(eyes, mouth)
 const brain = createBrain(face.setMood)
 
 addEventListener('pointermove', (event) => {
